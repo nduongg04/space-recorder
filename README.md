@@ -44,3 +44,7 @@ The build uses your Apple Development certificate if you have one, and ad-hoc si
 | Menu bar, idle | Menu bar, recording |
 |---|---|
 | <img src="docs/screenshots/menubar-idle.png" height="29" alt="Waveform icon"> | <img src="docs/screenshots/menubar-recording.png" height="29" alt="Red dot and timer"> |
+
+## License
+
+[MIT](LICENSE)
