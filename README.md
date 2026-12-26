@@ -8,6 +8,14 @@ A small macOS menu bar voice recorder. Click the icon and press Space to record.
 
 Recordings are `.m4a` files, saved in `~/Music/SpaceRecorder` unless you choose another folder.
 
+## Install
+
+1. Download `SpaceRecorder.zip` from the [latest release](https://github.com/nduongg04/space-recorder/releases/latest) and unzip it.
+2. Move `Space Recorder.app` to Applications and open it. macOS blocks it, because the app is not notarized by Apple.
+3. Go to System Settings › Privacy & Security, scroll down, and click **Open Anyway**.
+
+You only do this once per download. Or build it yourself, which avoids the warning.
+
 ## Build
 
 Needs macOS 13 or later and Xcode or its Command Line Tools.

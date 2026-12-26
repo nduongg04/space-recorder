@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Usage: ./build.sh            build "Space Recorder.app" here
 #        ./build.sh install    build, then copy it to /Applications
+#        ./build.sh release    build for Apple silicon and Intel, ad-hoc signed, and zip it
 # SIGN_ID picks the signing identity ("-" for ad-hoc).
 set -e
 cd "${0:A:h}"
@@ -35,8 +36,16 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
-swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos13.0" Sources/*.swift \
-    -o "$APP/Contents/MacOS/SpaceRecorder"
+ARCHS=($(uname -m))
+if [[ "$1" == release ]]; then
+    ARCHS=(arm64 x86_64)
+    # A development certificate would put its owner's name in the public download.
+    SIGN_ID=-
+fi
+for arch in $ARCHS; do
+    swiftc -O -swift-version 5 -target "$arch-apple-macos13.0" Sources/*.swift -o "$BUILD/SpaceRecorder-$arch"
+done
+lipo -create "$BUILD"/SpaceRecorder-* -output "$APP/Contents/MacOS/SpaceRecorder"
 
 # A real certificate lets macOS remember the microphone permission across rebuilds.
 if [[ -z "$SIGN_ID" ]]; then
@@ -48,6 +57,10 @@ if [[ "$1" == install ]]; then
     rm -rf "/Applications/$APP"
     ditto "$APP" "/Applications/$APP"
     echo "Installed /Applications/$APP"
+elif [[ "$1" == release ]]; then
+    rm -f SpaceRecorder.zip
+    ditto -c -k --keepParent "$APP" SpaceRecorder.zip
+    echo "Built $PWD/SpaceRecorder.zip"
 else
     echo "Built $PWD/$APP"
 fi
